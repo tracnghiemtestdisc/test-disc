@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test DISC (Trắc nghiệm DISC) miễn phí</title>
+  <meta name="description" content="Test DISC (Trắc nghiệm DISC) miễn phí – 15 câu hỏi giúp bạn hiểu xu hướng hành vi D I S C. Bản đầy đủ xem tại TestDISC.com.vn." />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <img class="brand__logo" src="assets/logo.svg" alt="Test DISC" />
+        <div class="brand__text">
+          <div class="brand__name">Test DISC</div>
+          <div class="brand__sub">Trắc nghiệm DISC miễn phí (Demo)</div>
+        </div>
+      </div>
+      <a class="cta" href="https://testdisc.com.vn/" target="_blank" rel="noopener">Test DISC đầy đủ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero__left">
+        <h1>Test DISC (Trắc nghiệm DISC) miễn phí</h1>
+        <p class="lead">
+          Làm nhanh 15 câu để nhận <strong>tỷ lệ D / I / S / C</strong> và nhóm nổi trội.
+          Đây là bản demo miễn phí. Bản phân tích chuyên sâu (báo cáo, diễn giải, ứng dụng) xem tại
+          <a class="link" href="https://testdisc.com.vn/" target="_blank" rel="noopener">Test DISC</a>.
+        </p>
+        <ul class="bullets">
+          <li>Không hiển thị D/I/S/C trong đáp án (mapping ẩn như bài test thật)</li>
+          <li>Kết quả hiển thị % theo tổng 15 câu</li>
+          <li>Phù hợp demo/portfolio – không thay thế tư vấn chuyên môn</li>
+        </ul>
+        <div class="hero__actions">
+          <button class="btn btn--primary" id="btnStart">Bắt đầu làm test</button>
+          <button class="btn" id="btnReset" title="Làm lại" disabled>Làm lại</button>
+        </div>
+        <p class="smallnote">
+          *Ghi chú: Đây là <strong>Test DISC (Trắc nghiệm DISC) miễn phí</strong>. Bản đầy đủ xem tại
+          <a class="link" href="https://testdisc.com.vn/" target="_blank" rel="noopener">https://testdisc.com.vn/</a>.
+        </p>
+      </div>
+      <div class="hero__right">
+        <img class="hero__img" src="assets/hero.png" alt="Test DISC (Trắc nghiệm DISC) miễn phí" />
+      </div>
+    </section>
+
+    <section class="card" id="quizCard" aria-live="polite">
+      <div class="card__head">
+        <h2>Bài test 15 câu</h2>
+        <div class="progress">
+          <div class="progress__bar" id="progressBar" style="width:0%"></div>
+        </div>
+        <div class="progress__meta">
+          <span id="progressText">0/15</span>
+          <span class="muted">• Chọn 1 đáp án mỗi câu</span>
+        </div>
+      </div>
+
+      <form id="discForm" class="form"></form>
+
+      <div class="card__actions">
+        <button class="btn btn--primary" id="btnResult" type="button">Xem kết quả</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <div class="card__head">
+        <h2>Kết quả Test DISC</h2>
+        <p class="muted">Tỷ lệ % được tính theo tổng 15 câu. Kết quả mang tính tham khảo.</p>
+      </div>
+
+      <div class="result">
+        <div class="result__grid">
+          <div class="kpi">
+            <div class="kpi__label">D</div>
+            <div class="kpi__value" id="kpiD">0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__label">I</div>
+            <div class="kpi__value" id="kpiI">0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__label">S</div>
+            <div class="kpi__value" id="kpiS">0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__label">C</div>
+            <div class="kpi__value" id="kpiC">0%</div>
+          </div>
+        </div>
+
+        <div class="bars" aria-label="Biểu đồ tỷ lệ DISC">
+          <div class="bar">
+            <div class="bar__label">D (Dominance)</div>
+            <div class="bar__track"><div class="bar__fill" id="barD" style="width:0%"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bar__label">I (Influence)</div>
+            <div class="bar__track"><div class="bar__fill" id="barI" style="width:0%"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bar__label">S (Steadiness)</div>
+            <div class="bar__track"><div class="bar__fill" id="barS" style="width:0%"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bar__label">C (Conscientiousness)</div>
+            <div class="bar__track"><div class="bar__fill" id="barC" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="summary">
+          <h3>Nhóm nổi trội</h3>
+          <p id="dominantText"></p>
+
+          <div class="next">
+            <p><strong>Đây là Test DISC (Trắc nghiệm DISC) miễn phí.</strong> Muốn xem bản phân tích đầy đủ (diễn giải chi tiết + ứng dụng), bạn truy cập:</p>
+            <p>
+              👉 <a class="cta cta--inline" href="https://testdisc.com.vn/" target="_blank" rel="noopener">Test DISC đầy đủ tại TestDISC.com.vn</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <strong>Test DISC (Trắc nghiệm DISC) miễn phí</strong> • Demo phục vụ trải nghiệm/portfolio
+        </div>
+        <div>
+          Bản đầy đủ: <a class="link" href="https://testdisc.com.vn/" target="_blank" rel="noopener">testdisc.com.vn</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
